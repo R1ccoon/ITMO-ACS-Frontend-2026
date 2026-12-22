@@ -1,10 +1,15 @@
 <script setup>
-import {ref,watchEffect} from 'vue'
-import {applyTheme,initialTheme} from '../../shared/client.js'
+import {ref,watchEffect,onUnmounted} from 'vue'
+import {applyTheme,chooseTheme,preferredTheme,followTheme} from '../../shared/client.js'
 import {useSession} from './composables/useSession.js'
 import Icon from './components/Icon.vue'
 const {name} = useSession()
-const theme = ref(initialTheme)
+const theme = ref(preferredTheme())
+onUnmounted(followTheme(value => { theme.value = value }))
+function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  chooseTheme(theme.value)
+}
 watchEffect(()=>applyTheme(theme.value))
 </script>
 <template>
@@ -14,7 +19,7 @@ watchEffect(()=>applyTheme(theme.value))
       <RouterLink class="btn" to="/">Запуски</RouterLink>
       <RouterLink class="btn" to="/profile"><Icon name="user"/>Кабинет</RouterLink>
     </template>
-    <button class="btn" @click="theme=theme==='dark'?'light':'dark'"><Icon name="theme"/>{{ theme==='dark'?'Светлая тема':'Тёмная тема' }}</button>
+    <button class="btn" @click="toggleTheme"><Icon name="theme"/>{{ theme==='dark'?'Светлая тема':'Тёмная тема' }}</button>
   </nav></header>
   <main class="wrap"><RouterView/></main>
 </template>

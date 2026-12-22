@@ -1,9 +1,10 @@
-import {request, applyTheme, initialTheme, delta} from '/shared/client.js'
+import {request, applyTheme, chooseTheme, preferredTheme, followTheme, delta} from '/shared/client.js'
 const $ = id => document.getElementById(id)
 const api = location.pathname.startsWith('/lab2')
 $('stage').textContent = api ? '02 / Данные из API' : '01 / Макет на Bootstrap'
-applyTheme(initialTheme)
-$('theme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
+applyTheme(preferredTheme())
+followTheme(applyTheme)
+$('theme').onclick = () => chooseTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
 let name = api ? (await request('me').catch(()=>null))?.name : 'demo'
 let selected = []
 let generation = 0
