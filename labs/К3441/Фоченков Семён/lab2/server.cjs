@@ -50,4 +50,5 @@ app.use('/api', (req,res,next) => {
   next()
 })
 app.use('/api', jsonServer.router(require('./models.json')))
-app.listen(4176, '127.0.0.1', () => console.log('http://127.0.0.1:4176/lab1/   /lab2/   /app/'))
+const port = Number(process.env.PORT || 4176)
+app.listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + '/lab1/   /lab2/   /app/'))
